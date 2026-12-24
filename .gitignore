@@ -1,0 +1,36 @@
+# Private working files: chat logs, research, client notes
+/conversation/
+/research/
+/mahashakti-website-content.md
+
+# Large source material, not needed to run the site
+/originals/
+/images/
+/assets/
+/bus/
+/poster.jpg
+/poster-logo.png
+/site/img/icons/app-store-icon-1024.png
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Tools and caches
+.codegraph/
+.claude/
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bak
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
