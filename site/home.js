@@ -41,17 +41,32 @@
     if (k !== scene) { scene = k; marks.forEach(g => g.classList.toggle('on', +g.dataset.n === cut[k])); }
     const text = say[k](fill, wide); if (text !== shown) num.textContent = shown = text;
   }
+  // donate: the photo and the lit row follow the scroll, or the row under the mouse
+  const give = $('.donate'), ways = [...document.querySelectorAll('.donate li')], shots = [...document.querySelectorAll('.dpics img')]; let over = -1, lit = null;
+  function donate() {
+    const r = give.getBoundingClientRect(), H = innerHeight; if (r.top > H || r.bottom < 0) return;
+    if (r.top < H * .62) give.classList.add('go');
+    let k = -1;
+    if (over > -1) k = over;
+    else if (r.height > H * 2) { const p = through(give); k = p < .14 ? -1 : Math.min(2, Math.floor((p - .14) / .27)); }
+    else if (give.classList.contains('go')) { const y = H * .56, d = ways.map(w => { const b = w.getBoundingClientRect(); return b.top <= y && b.bottom > y; }); k = d.indexOf(true); }
+    if (k === lit) return; lit = k; ways.forEach((w, i) => w.classList.toggle('on', i === k)); shots.forEach((s, i) => s.classList.toggle('on', i === k + 1));
+  }
+  if (!still.matches) {
+    give.classList.add('live'); [...ways, $('.donate .gnote')].forEach((w, i) => w.style.setProperty('--k', i));
+    ways.forEach((w, i) => { w.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = i; donate(); } }); w.addEventListener('pointerleave', () => { over = -1; donate(); }); w.addEventListener('focusin', () => { give.classList.add('go'); over = i; donate(); }); w.addEventListener('focusout', () => { over = -1; donate(); }); });
+  }
   function draw() {
     asked = false; nav.classList.toggle('solid', scrollY > innerHeight * .25);
     if (still.matches) return;
     const p = through(dawn);
     set(dawn, '--night', part(p, .16, .72)); set(dawn, '--glow', Math.sin(Math.PI * part(p, .08, .86))); set(dawn, '--one', 1 - part(p, .10, .30)); set(dawn, '--two', part(p, .56, .74)); dawn.classList.toggle('late', p > .3);
     numbers();
-    circle();
+    circle(); donate();
   }
   const wake = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };
   // fetch the temple photos before the visitor gets there
-  for (const box of [count, ring]) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { box.querySelectorAll('img').forEach(i => i.loading = 'eager'); o.disconnect(); } }, { rootMargin: '250% 0px' }).observe(box); tiles.forEach((t, i) => set(t, '--i', i));
+  for (const box of [count, ring, give]) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { box.querySelectorAll('img').forEach(i => i.loading = 'eager'); o.disconnect(); } }, { rootMargin: '250% 0px' }).observe(box); tiles.forEach((t, i) => set(t, '--i', i));
   // a click on a temple photo opens its side panel and blurs the page behind it
   const side = $('.side'), parts = [...side.querySelectorAll('article')];
   const shut = () => { if (!side.open || side.classList.contains('bye')) return; side.classList.add('bye'); setTimeout(() => { side.close(); }, still.matches ? 0 : 190); };
