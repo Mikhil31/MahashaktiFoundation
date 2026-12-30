@@ -104,7 +104,6 @@ h1 .sub{font-size:22px;line-height:1.2;margin-top:12px}
 .sframe:after{border-color:rgb(88 6 8/.4);inset:-14px 14px 14px -14px}
 .js .rise:not(.seen) .sframe:before{transform:translate(-14px,-14px)}.js .rise:not(.seen) .sframe:after{transform:translate(14px,14px)}
 .sframe img{width:100%;border-radius:6px}
-.sir figcaption{margin-top:28px;text-align:center;font-size:15px}
 .sir .soon{color:#8a4a12}
 .lede{margin:18px 0 14px;padding-left:18px;border-left:2px solid #c98a1b;font:400 21px/1.45 var(--head)}
 .sir ul{display:grid;gap:14px;margin-top:26px}

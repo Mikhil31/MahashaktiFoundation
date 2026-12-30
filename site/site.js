@@ -1,7 +1,11 @@
 // What every page shares: the phone menu, sections that rise in, and the questions that open and close smoothly.
 (() => {
   const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], still = matchMedia('(prefers-reduced-motion:reduce)');
-  const menu = $('.menu'); document.addEventListener('click', e => { if (menu.open && (!menu.contains(e.target) || e.target.closest('.menu a'))) menu.open = false; }); menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.firstElementChild.focus(); } });
+  // the menu on small screens: a tab hangs from the top, petals open around it, and the sheet drops with the tab on its edge
+  const drop = $('.drop'), tab = $('.tab'), list = $('.drop nav'), rest = $$('main,footer,.dbar,.nav');
+  const setMenu = (open, focus) => { drop.classList.toggle('open', open); tab.setAttribute('aria-expanded', open); $('.tab-t').textContent = open ? 'Close' : 'Menu'; list.inert = !open; rest.forEach(e => { e.inert = open; }); document.documentElement.classList.toggle('held', open); if (focus) (open ? list.querySelector('a') : tab).focus({ preventScroll: true }); };
+  tab.addEventListener('click', e => setMenu(!drop.classList.contains('open'), e.detail === 0)); drop.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false, true); }); list.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (drop.classList.contains('open') && !drop.contains(e.target)) setMenu(false); }); matchMedia('(min-width:1100px)').addEventListener('change', e => { if (e.matches) setMenu(false); }); addEventListener('pageshow', () => setMenu(false));
   const rise = new IntersectionObserver(L => L.forEach(v => { if (v.isIntersecting) { v.target.classList.add('seen'); rise.unobserve(v.target); } }), { rootMargin: '0px 0px -10% 0px' }); $$('.rise').forEach(e => rise.observe(e));
 
   // questions: the answer slides open and shut, and opening one closes the last
